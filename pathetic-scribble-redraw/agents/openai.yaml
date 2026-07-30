@@ -1,0 +1,4 @@
+interface:
+  display_name: "潦草鼠绘重画"
+  short_description: "把上传图片重画成笨拙潦草的低质量 MS Paint 鼠绘风格"
+  default_prompt: "Use $pathetic-scribble-redraw to redraw my uploaded image as a clumsy MS Paint mouse scribble."
