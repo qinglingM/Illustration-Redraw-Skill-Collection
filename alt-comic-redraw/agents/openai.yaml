@@ -1,0 +1,4 @@
+interface:
+  display_name: "Alt Comic Redraw"
+  short_description: "Redraw photos as minimalist deadpan alt-comics"
+  default_prompt: "Use $alt-comic-redraw to transform my uploaded image into a minimalist flat-color alt-comic illustration."

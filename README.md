@@ -1,24 +1,30 @@
 # Illustration Redraw Skill Collection
 
-这是一个面向 Codex 的图片重绘 Skill 集合。目前包含：
+一组面向 Codex 的图片重绘 Skills。上传一张图片并调用相应 Skill，即可按预设风格完成图片转换。
 
-- `pathetic-scribble-redraw`：把上传的图片重画成笨拙、潦草、低质量的 MS Paint 鼠绘风格，同时保留原图的主要色彩和大致构图。
+## 包含的 Skills
+
+| Skill | 效果 |
+| --- | --- |
+| `alt-comic-redraw` | 将图片重绘成极简平涂另类漫画：保留主体、构图和动作，使用笨拙手绘线条、简化配色和一句克制的冷幽默小字。 |
+| `pathetic-scribble-redraw` | 将图片重画成笨拙、潦草、低质量的 MS Paint 鼠绘风格，同时保留原图主要色彩和大致构图。 |
 
 ## 环境要求
 
 - Codex 桌面端或其他支持 Skills 的 Codex 环境
-- 可用的图片生成/编辑能力
-- Git（使用命令行安装时需要）
+- 可用的图片生成或图片编辑能力
+- Git（命令行安装时需要）
 
 ## 安装
 
-### 方法一：使用 Git 安装
+### 安装整个合集
 
 macOS 或 Linux：
 
 ```bash
 git clone https://github.com/qinglingM/Illustration-Redraw-Skill-Collection.git
 mkdir -p ~/.codex/skills
+cp -R Illustration-Redraw-Skill-Collection/alt-comic-redraw ~/.codex/skills/
 cp -R Illustration-Redraw-Skill-Collection/pathetic-scribble-redraw ~/.codex/skills/
 ```
 
@@ -27,109 +33,86 @@ Windows PowerShell：
 ```powershell
 git clone https://github.com/qinglingM/Illustration-Redraw-Skill-Collection.git
 New-Item -ItemType Directory -Force "$HOME\.codex\skills"
+Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\alt-comic-redraw" "$HOME\.codex\skills\"
 Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\pathetic-scribble-redraw" "$HOME\.codex\skills\"
 ```
 
-如果设置了 `CODEX_HOME`，请把 Skill 安装到 `$CODEX_HOME/skills/`，而不是默认的 `~/.codex/skills/`。
+如果设置了 `CODEX_HOME`，请安装到 `$CODEX_HOME/skills/`，而不是默认的 `~/.codex/skills/`。
 
-### 方法二：手动安装
+### 只安装一个 Skill
 
-1. 打开本仓库的 GitHub 页面。
-2. 点击 **Code → Download ZIP**。
-3. 解压下载的文件。
-4. 把整个 `pathetic-scribble-redraw` 文件夹复制到：
-   - macOS/Linux：`~/.codex/skills/`
-   - Windows：`%USERPROFILE%\.codex\skills\`
-5. 重新启动 Codex，或开启一个新任务，让 Codex 重新载入 Skills。
+只复制需要的 Skill 文件夹即可。以 `alt-comic-redraw` 为例：
 
-安装后的目录结构应为：
-
-```text
-~/.codex/skills/
-└── pathetic-scribble-redraw/
-    ├── SKILL.md
-    └── agents/
-        └── openai.yaml
+```bash
+cp -R Illustration-Redraw-Skill-Collection/alt-comic-redraw ~/.codex/skills/
 ```
+
+安装后开启一个新的 Codex 任务，让 Codex 重新载入 Skills。
 
 ## 使用方法
 
-1. 在 Codex 中新建一个任务。
-2. 上传一张需要重画的图片。
-3. 输入：
+### 极简平涂另类漫画
+
+上传一张图片，然后输入：
+
+```text
+使用 $alt-comic-redraw 转换这张图片
+```
+
+它会保留原图的主体、动作、构图与物体关系，删减背景细节，并生成极简平涂、克制冷幽默的另类漫画插画。
+
+### 潦草鼠绘
+
+上传一张图片，然后输入：
 
 ```text
 使用 $pathetic-scribble-redraw 重画这张图
 ```
 
-也可以使用自然语言触发：
+它会把原图重画成故意笨拙、潦草的 MS Paint 鼠绘效果。
+
+## 目录结构
 
 ```text
-把这张图重画成非常潦草、笨拙的 MS Paint 鼠绘风格
+Illustration-Redraw-Skill-Collection/
+├── alt-comic-redraw/
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
+├── pathetic-scribble-redraw/
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
+└── README.md
 ```
-
-Codex 会读取上传的图片，使用 Skill 中预设的重绘提示词进行处理，并直接返回一张生成后的图片。
-
-## 添加额外要求
-
-可以在调用 Skill 时追加明确约束，例如：
-
-```text
-使用 $pathetic-scribble-redraw 重画这张图，保持原来的竖版比例。
-```
-
-```text
-使用 $pathetic-scribble-redraw 重画这张图，生成透明背景。
-```
-
-```text
-使用 $pathetic-scribble-redraw 重画这张图，保留画面中的所有人物。
-```
-
-这些要求会附加到 Skill 的固定风格提示词后，不会替换其核心重绘风格。
 
 ## 更新
-
-如果仓库是通过 Git 克隆的：
 
 ```bash
 cd Illustration-Redraw-Skill-Collection
 git pull
+cp -R alt-comic-redraw ~/.codex/skills/
 cp -R pathetic-scribble-redraw ~/.codex/skills/
 ```
 
 更新后重新启动 Codex，或开启一个新任务。
 
-## 卸载
-
-macOS 或 Linux：
-
-```bash
-rm -r ~/.codex/skills/pathetic-scribble-redraw
-```
-
-Windows PowerShell：
-
-```powershell
-Remove-Item -Recurse "$HOME\.codex\skills\pathetic-scribble-redraw"
-```
-
 ## 常见问题
 
 ### Codex 没有识别 Skill
 
-检查 `SKILL.md` 是否位于以下准确路径：
+确认 `SKILL.md` 没有多嵌套一层目录。例如：
 
 ```text
-~/.codex/skills/pathetic-scribble-redraw/SKILL.md
+~/.codex/skills/alt-comic-redraw/SKILL.md
 ```
 
-确认没有多嵌套一层同名目录，然后重新启动 Codex。
+然后重新启动 Codex，或开启一个新任务。
 
 ### 没有生成图片
 
-确保当前 Codex 环境支持图片生成/编辑，并且在同一个任务中上传了源图片。这个 Skill 不会在缺少输入图片时生成结果。
+确认当前环境支持图片生成或编辑，并在同一个任务中上传源图片。两个 Skills 都需要输入图片，不会在缺少图片时凭空生成结果。
 
 ### 可以一次处理多张图片吗？
 
-默认一次只处理一张图片。如果任务中存在多张图片，请明确指出要重画哪一张。
+默认一次处理一张。如果任务中有多张图片，请明确指出需要转换哪一张。
