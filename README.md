@@ -3,6 +3,7 @@
 这是一个面向 Codex 的图片重绘 Skill 集合。目前包含：
 
 - `pathetic-scribble-redraw`：把上传的图片重画成笨拙、潦草、低质量的 MS Paint 鼠绘风格，同时保留原图的主要色彩和大致构图。
+- `visual-memory-poster`：把上传照片转换成上下对照的竖版海报，上半区保留原图，下半区呈现极简的“五秒视觉记忆”线稿。
 
 ## 环境要求
 
@@ -20,6 +21,7 @@ macOS 或 Linux：
 git clone https://github.com/qinglingM/Illustration-Redraw-Skill-Collection.git
 mkdir -p ~/.codex/skills
 cp -R Illustration-Redraw-Skill-Collection/pathetic-scribble-redraw ~/.codex/skills/
+cp -R Illustration-Redraw-Skill-Collection/visual-memory-poster ~/.codex/skills/
 ```
 
 Windows PowerShell：
@@ -28,6 +30,7 @@ Windows PowerShell：
 git clone https://github.com/qinglingM/Illustration-Redraw-Skill-Collection.git
 New-Item -ItemType Directory -Force "$HOME\.codex\skills"
 Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\pathetic-scribble-redraw" "$HOME\.codex\skills\"
+Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\visual-memory-poster" "$HOME\.codex\skills\"
 ```
 
 如果设置了 `CODEX_HOME`，请把 Skill 安装到 `$CODEX_HOME/skills/`，而不是默认的 `~/.codex/skills/`。
@@ -37,7 +40,7 @@ Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\pathetic-scribble-redra
 1. 打开本仓库的 GitHub 页面。
 2. 点击 **Code → Download ZIP**。
 3. 解压下载的文件。
-4. 把整个 `pathetic-scribble-redraw` 文件夹复制到：
+4. 把需要安装的 Skill 文件夹（`pathetic-scribble-redraw` 或 `visual-memory-poster`）复制到：
    - macOS/Linux：`~/.codex/skills/`
    - Windows：`%USERPROFILE%\.codex\skills\`
 5. 重新启动 Codex，或开启一个新任务，让 Codex 重新载入 Skills。
@@ -46,7 +49,11 @@ Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\pathetic-scribble-redra
 
 ```text
 ~/.codex/skills/
-└── pathetic-scribble-redraw/
+├── pathetic-scribble-redraw/
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
+└── visual-memory-poster/
     ├── SKILL.md
     └── agents/
         └── openai.yaml
@@ -69,6 +76,12 @@ Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\pathetic-scribble-redra
 ```
 
 Codex 会读取上传的图片，使用 Skill 中预设的重绘提示词进行处理，并直接返回一张生成后的图片。
+
+创建视觉记忆对照海报：
+
+```text
+使用 $visual-memory-poster 处理这张照片
+```
 
 ## 添加额外要求
 
@@ -96,6 +109,7 @@ Codex 会读取上传的图片，使用 Skill 中预设的重绘提示词进行�
 cd Illustration-Redraw-Skill-Collection
 git pull
 cp -R pathetic-scribble-redraw ~/.codex/skills/
+cp -R visual-memory-poster ~/.codex/skills/
 ```
 
 更新后重新启动 Codex，或开启一个新任务。

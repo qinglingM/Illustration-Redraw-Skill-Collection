@@ -1,0 +1,4 @@
+interface:
+  display_name: "视觉记忆对照海报"
+  short_description: "将照片转换为现实与五秒记忆线稿上下对照的极简竖版艺术海报"
+  default_prompt: "Use $visual-memory-poster to turn my uploaded photo into a vertical reality-versus-memory poster and return the final image."
