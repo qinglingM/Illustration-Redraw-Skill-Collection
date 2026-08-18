@@ -55,10 +55,8 @@ Copy-Item -Recurse "Illustration-Redraw-Skill-Collection\visual-memory-poster" "
 │       └── openai.yaml
 └── visual-memory-poster/
     ├── SKILL.md
-    ├── agents/
-    │   └── openai.yaml
-    └── references/
-        └── prompt.md
+    └── agents/
+        └── openai.yaml
 ```
 
 ## 使用方法
